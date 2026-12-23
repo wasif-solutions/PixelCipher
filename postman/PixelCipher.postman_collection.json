@@ -1,0 +1,192 @@
+{
+  "info": {
+    "name": "PixelCipher REST API v2.0",
+    "description": "Postman collection for PixelCipher AES-256-GCM Image Encryption & Visual Cryptography Analyzer (/api/v1/pixelcipher).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1/pixelcipher" },
+    { "key": "token", "value": "" },
+    { "key": "operationId", "value": "" },
+    { "key": "keyHex", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Sign Up",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"demo_student\",\n  \"password\": \"SecureDemoPass!2026\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/signup"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data.access_token) {",
+              "  pm.collectionVariables.set('token', json.data.access_token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"demo_student\",\n  \"password\": \"SecureDemoPass!2026\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Keys - Generate 256-bit Key",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/keys/generate"
+      }
+    },
+    {
+      "name": "Encrypt Sample Image",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "pattern", "type": "text" },
+            { "key": "key_option", "value": "generated", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/encrypt"
+      }
+    },
+    {
+      "name": "Decrypt PXC Package",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "package", "type": "file", "src": "" },
+            { "key": "key_value", "value": "{{keyHex}}", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/decrypt"
+      }
+    },
+    {
+      "name": "Analyze Image",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "gradient", "type": "text" },
+            { "key": "sample_pairs", "value": "5000", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/analyze"
+      }
+    },
+    {
+      "name": "Tamper Test",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "package", "type": "file", "src": "" },
+            { "key": "target", "value": "ciphertext", "type": "text" },
+            { "key": "flip_bytes", "value": "1", "type": "text" },
+            { "key": "key_value", "value": "{{keyHex}}", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/tamper-test"
+      }
+    },
+    {
+      "name": "Benchmark",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sizes\": [256, 512, 1024, 2048],\n  \"repetitions\": 5\n}"
+        },
+        "url": "{{baseUrl}}/benchmark"
+      }
+    },
+    {
+      "name": "History - List Operations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/operations?page=1&page_size=20"
+      }
+    },
+    {
+      "name": "History - Operation Details",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/operations/{{operationId}}"
+      }
+    },
+    {
+      "name": "History - Download Report (JSON/HTML/PDF)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/operations/{{operationId}}/report?format=json"
+      }
+    },
+    {
+      "name": "History - Delete Single Entry",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/operations/{{operationId}}"
+      }
+    },
+    {
+      "name": "History - Delete All (confirm=true)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/operations?confirm=true"
+      }
+    }
+  ]
+}

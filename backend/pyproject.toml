@@ -1,0 +1,17 @@
+[project]
+name = "pixelcipher"
+version = "2.0.0"
+description = "PixelCipher: AES-256-GCM Image Encryption and Visual Cryptography Analyzer"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

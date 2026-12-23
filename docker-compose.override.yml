@@ -1,0 +1,4 @@
+services:
+  frontend:
+    volumes:
+      - ./frontend/nginx.uploads.conf:/etc/nginx/conf.d/default.conf:ro

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Run PixelCipher
+Comment=Start PixelCipher with Docker and open it in the browser
+Exec=/home/wasif-cmd/Desktop/5th%20Semester/Information%20Security/Project/PixelCipher/run-pixelcipher.sh
+Icon=applications-internet
+Terminal=true
+Categories=Utility;

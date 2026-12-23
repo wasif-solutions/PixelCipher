@@ -1,0 +1,33 @@
+# Environments and secrets
+.env
+.env.local
+*.env
+!*.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Database / Backups / Temp
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.bak
+tmp/
+temp/
+*.pxc
